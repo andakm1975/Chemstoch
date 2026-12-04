@@ -1,0 +1,155 @@
+{
+  "timestamp_utc": "2026-12-04T20:46:35.671507+00:00",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "cpu_threads": 1,
+  "repeats": 3,
+  "seed": 42,
+  "scenario_method": "LHS",
+  "relative_variation": 0.1,
+  "profile_K": [
+    320.6,
+    323.0,
+    326.0,
+    329.0,
+    331.0,
+    330.0
+  ],
+  "duration_min": 100,
+  "step_min": 0.25,
+  "precision": "float64",
+  "timing": "End-to-end integration, initialization and transfers; median after warm-up; two GPUs use disjoint subsets via two threads.",
+  "results": [
+    {
+      "scenarios": 512,
+      "device": "CPU (1 thread)",
+      "median_s": 0.1716345380000348,
+      "times_s": [
+        0.17377802299995437,
+        0.1716345380000348,
+        0.1680455109999457
+      ],
+      "speedup_vs_cpu": 1.0,
+      "mean_yield_pct": 84.33066083377874,
+      "max_abs_yield_error_vs_cpu": 0.0,
+      "max_material_balance_error": 7.216449660063518e-16
+    },
+    {
+      "scenarios": 512,
+      "device": "GPU x1",
+      "median_s": 0.40521718800005146,
+      "times_s": [
+        0.3975427350000018,
+        0.40521718800005146,
+        0.40795411900001
+      ],
+      "speedup_vs_cpu": 0.4235618406196852,
+      "mean_yield_pct": 84.33066083377874,
+      "max_abs_yield_error_vs_cpu": 4.440892098500626e-16,
+      "max_material_balance_error": 7.216449660063518e-16
+    },
+    {
+      "scenarios": 512,
+      "device": "GPU x2",
+      "median_s": 0.7677588569999898,
+      "times_s": [
+        0.8194105690000697,
+        0.7170508220000329,
+        0.7677588569999898
+      ],
+      "speedup_vs_cpu": 0.2235526642710383,
+      "mean_yield_pct": 84.33066083377874,
+      "max_abs_yield_error_vs_cpu": 4.440892098500626e-16,
+      "max_material_balance_error": 7.216449660063518e-16
+    },
+    {
+      "scenarios": 10000,
+      "device": "CPU (1 thread)",
+      "median_s": 1.3200484679999818,
+      "times_s": [
+        1.3200484679999818,
+        1.302038408000044,
+        1.3370736330000454
+      ],
+      "speedup_vs_cpu": 1.0,
+      "mean_yield_pct": 84.33021180744842,
+      "max_abs_yield_error_vs_cpu": 0.0,
+      "max_material_balance_error": 9.992007221626409e-16
+    },
+    {
+      "scenarios": 10000,
+      "device": "GPU x1",
+      "median_s": 0.41047087600009036,
+      "times_s": [
+        0.4026777100000345,
+        0.41047087600009036,
+        0.4439934810000068
+      ],
+      "speedup_vs_cpu": 3.215936976731307,
+      "mean_yield_pct": 84.33021180744842,
+      "max_abs_yield_error_vs_cpu": 6.661338147750939e-16,
+      "max_material_balance_error": 9.992007221626409e-16
+    },
+    {
+      "scenarios": 10000,
+      "device": "GPU x2",
+      "median_s": 0.7581205650000129,
+      "times_s": [
+        0.7377320990000271,
+        0.7873071029999892,
+        0.7581205650000129
+      ],
+      "speedup_vs_cpu": 1.7412117926123787,
+      "mean_yield_pct": 84.33021180744842,
+      "max_abs_yield_error_vs_cpu": 6.661338147750939e-16,
+      "max_material_balance_error": 9.992007221626409e-16
+    },
+    {
+      "scenarios": 50000,
+      "device": "CPU (1 thread)",
+      "median_s": 8.747320790999993,
+      "times_s": [
+        8.73996028199997,
+        8.747320790999993,
+        8.86333024499993
+      ],
+      "speedup_vs_cpu": 1.0,
+      "mean_yield_pct": 84.33007660960732,
+      "max_abs_yield_error_vs_cpu": 0.0,
+      "max_material_balance_error": 1.1102230246251565e-15
+    },
+    {
+      "scenarios": 50000,
+      "device": "GPU x1",
+      "median_s": 0.5332842809999647,
+      "times_s": [
+        0.5325185460000057,
+        0.5339332610000156,
+        0.5332842809999647
+      ],
+      "speedup_vs_cpu": 16.40273509393121,
+      "mean_yield_pct": 84.3300766096073,
+      "max_abs_yield_error_vs_cpu": 5.551115123125783e-16,
+      "max_material_balance_error": 1.0547118733938987e-15
+    },
+    {
+      "scenarios": 50000,
+      "device": "GPU x2",
+      "median_s": 0.7572232640000038,
+      "times_s": [
+        0.7468502699999817,
+        0.7665228790000356,
+        0.7572232640000038
+      ],
+      "speedup_vs_cpu": 11.551838416575574,
+      "mean_yield_pct": 84.3300766096073,
+      "max_abs_yield_error_vs_cpu": 5.551115123125783e-16,
+      "max_material_balance_error": 1.0547118733938987e-15
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+PyTorch 2.11.0+cu130; CUDA 13.0; GPU count 2
+
+Scenarios: 512
+CPU (1 thread)      0.1819 s | speedup   1.000x | yield 84.330661% | error 0.00e+00
+GPU x1              0.4223 s | speedup   0.431x | yield 84.330661% | error 4.44e-16
+GPU x2              0.8073 s | speedup   0.225x | yield 84.330661% | error 4.44e-16
+
+Scenarios: 10,000
+CPU (1 thread)      1.3517 s | speedup   1.000x | yield 84.330212% | error 0.00e+00
+GPU x1              0.4403 s | speedup   3.070x | yield 84.330212% | error 6.66e-16
+GPU x2              0.7844 s | speedup   1.723x | yield 84.330212% | error 6.66e-16
+
+Scenarios: 50,000
+CPU (1 thread)      9.3531 s | speedup   1.000x | yield 84.330077% | error 0.00e+00
+GPU x1              0.5315 s | speedup  17.596x | yield 84.330077% | error 5.55e-16
+GPU x2              0.7688 s | speedup  12.166x | yield 84.330077% | error 5.55e-16
+
+Saved: /kaggle/working/chemstoch_gpu_benchmark.json
