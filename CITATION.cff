@@ -8,12 +8,16 @@ authors:
     given-names: "Andrey Anatolievich"
     affiliation: "MIREA – Russian Technological University"
     orcid: "https://orcid.org/0000-0003-3387-2959"
-repository-code: "https://github.com/andakm1975/chemstoch"
+repository-code: "https://github.com/andakm1975/Chemstoch"
+license: MIT
 keywords:
   - stochastic modeling
+  - mathematical modeling
+  - chemical kinetics
   - chemical engineering
+  - numerical optimization
   - biodiesel
-  - optimization
+  - oligomerization
   - particle swarm optimization
+  - genetic algorithms
   - scientific computing
-license: MIT
