@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/API-FastAPI-28617c" alt="FastAPI">
   <a href="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml"><img src="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml/badge.svg?branch=main" alt="Automated tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-28617c" alt="MIT License"></a>
+  <a href="https://doi.org/10.5281/zenodo.24840456"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24840456.svg" alt="DOI"></a>
 </p>
 
 <p align="center">
@@ -196,10 +197,34 @@ The prototype is not a validated industrial process controller.
 
 ## Citation, funding and rights
 
-**Funding.** The research was supported by the Russian Science Foundation, grant No. 25-21-00741 ([project record](https://rscf.ru/en/project/25-21-00741/)). Research organization: MIREA – Russian Technological University.
+### Citation
 
-**Citation.** Please use the software metadata in [CITATION.cff](CITATION.cff) or the *Cite this repository* feature of GitHub. Cite a specific tagged version once it has been published.
+If you use ChemStoch in your research, please cite:
 
-**License.** ChemStoch is distributed under the [MIT License](LICENSE).
+Akimov, A. A. (2026). *ChemStoch: Stochastic Modeling and Optimization of Chemical-Technological Processes* (Version 0.1.0) [Computer software]. Zenodo.
+
+https://doi.org/10.5281/zenodo.24840456
+
+- Version-specific DOI: [10.5281/zenodo.24840456](https://doi.org/10.5281/zenodo.24840456)
+- All versions DOI: [10.5281/zenodo.24840455](https://doi.org/10.5281/zenodo.24840455)
+- Citation metadata: [CITATION.cff](CITATION.cff)
+
+### Author
+
+**Andrey Anatolievich Akimov**, PhD, Associate Professor
+
+MIREA – Russian Technological University
+
+ORCID: [0000-0003-3387-2959](https://orcid.org/0000-0003-3387-2959)
+
+### Funding
+
+The research was supported by the Russian Science Foundation, grant No. 25-21-00741.
+
+https://rscf.ru/en/project/25-21-00741/
+
+### License
+
+ChemStoch is distributed under the [MIT License](LICENSE).
 
 Copyright © 2026 Andrey Anatolievich Akimov.
