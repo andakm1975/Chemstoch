@@ -1,56 +1,128 @@
 # ChemStoch
 
-**Stochastic Modeling and Optimization of Chemical-Technological Processes**
+<p align="center">
+  <img src="docs/images/chemstoch-banner.png" alt="ChemStoch — research software for stochastic modeling and optimization of chemical-technological processes" width="100%">
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.12-28617c) ![Version](https://img.shields.io/badge/version-0.1.0-28617c) ![Status](https://img.shields.io/badge/status-research%20prototype-64748b) ![API](https://img.shields.io/badge/API-FastAPI-28617c) 
-[![Tests](https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml/badge.svg)](https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-28617c" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/version-0.1.0-28617c" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/status-research%20prototype-64748b" alt="Research prototype">
+  <img src="https://img.shields.io/badge/API-FastAPI-28617c" alt="FastAPI">
+  <a href="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml"><img src="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml/badge.svg?branch=main" alt="Automated tests"></a>
+</p>
 
-[Русская документация](README.ru.md) · [Mathematical model and verification (RU)](docs/validation.md) · [Numerical experiments](examples/benchmark.json)
+<p align="center">
+  <a href="README.ru.md">Русская документация</a> ·
+  <a href="docs/validation.md">Mathematical models (RU)</a> ·
+  <a href="examples/benchmark.json">Numerical results</a> ·
+  <a href="CITATION.cff">Citation</a>
+</p>
 
 ## Research overview
 
-ChemStoch is a research prototype for scenario-based simulation and numerical optimization of chemical-technological processes under parametric uncertainty. It integrates kinetic models, scenario generation, metaheuristic optimization and a web interface in a reproducible computational workflow.
+**ChemStoch** is a research software prototype for scenario-based modeling and numerical optimization of chemical-technological processes under parametric uncertainty. It combines kinetic equations, uncertainty sampling, numerical integration and population-based optimization in a reproducible computational workflow.
 
-The prototype is being developed in the context of [Russian Science Foundation project No. 25-21-00741](https://rscf.ru/project/25-21-00741/) at MIREA – Russian Technological University.
+The platform is being developed at MIREA – Russian Technological University within [Russian Science Foundation project No. 25-21-00741](https://rscf.ru/project/25-21-00741/). The first version focuses on the computational foundations of stochastic process optimization and on integration of research algorithms into a browser-based environment.
 
 ## Scientific and computational scope
 
-| Component | Implementation in v0.1.0 |
+| Research component | Implementation in v0.1.0 |
 |---|---|
-| Biodiesel production | Three reversible transesterification stages; scenario-based kinetic simulation |
-| α-Methylstyrene oligomerization | Preliminary isothermal kinetic model |
-| Scenario generation | Monte Carlo, Latin hypercube sampling, randomized Sobol sequences |
-| Numerical optimization | Particle swarm optimization, genetic algorithm, experimental alternating PSO/GA scheme |
-| Evaluation | Independent search and evaluation ensembles, mean yield and variability |
-| Software | FastAPI, browser interface, SQLite and CSV export |
+| Chemical kinetics | Three-stage reversible transesterification model for biodiesel production |
+| Additional process model | Preliminary isothermal α-methylstyrene oligomerization model |
+| Parametric uncertainty | Independent illustrative variations in initial concentration and kinetic-rate multiplier |
+| Scenario generation | Monte Carlo, Latin hypercube sampling and randomized Sobol sequences |
+| Numerical integration | Vectorized fourth-order Runge–Kutta method; BDF integration for oligomerization |
+| Temperature control | Piecewise-linear profile with six nodes; fixed initial node in optimization |
+| Optimization | Particle swarm optimization (PSO), genetic algorithm (GA) and experimental alternating PSO/GA scheme |
+| Evaluation | Separate search and evaluation ensembles; mean yield, standard deviation and objective value |
+| Research software | Web interface, REST API, SQLite storage and CSV export |
+
+## Software interface
+
+<p align="center"><a href="docs/images/biodiesel-pso.png"><img src="docs/images/biodiesel-pso.png" alt="ChemStoch interface: PSO temperature optimization, concentration trajectories and convergence" width="100%"></a></p>
+
+*Figure 1. Browser-based experiment on biodiesel temperature optimization. The screenshot documents the running prototype.*
+
+| Additional views | |
+|---|---|
+| [Main interface](docs/images/main-interface.png) | Model selection and experiment configuration |
+| [Biodiesel simulation](docs/images/biodiesel-simulation.png) | Concentration dynamics under constant temperature |
+| [API documentation](docs/images/api-docs.png) | Interactive OpenAPI documentation |
+
+## Mathematical framework
+
+For the biodiesel model, the reversible reaction scheme is
+
+```text
+TG + MeOH ⇌ DG + E
+DG + MeOH ⇌ MG + E
+MG + MeOH ⇌ G  + E
+```
+
+Here TG, DG and MG denote tri-, di- and monoglycerides; G denotes glycerol, E denotes methyl esters and MeOH denotes methanol. Reaction rates follow mass-action kinetics with temperature-dependent Arrhenius constants:
+
+$$
+k_i(T,\omega)=q(\omega)a_i\exp(b_i/T).
+$$
+
+The normalized ester yield for a scenario is
+
+$$
+Y(\omega)=\frac{C_E(t_f,\omega)}{3C_{TG}(0,\omega)}.
+$$
+
+The implemented demonstration objective is
+
+$$
+J=\overline{Y}-\lambda\sigma_Y-P(T),
+$$
+
+where the penalty $P(T)$ accounts for excessive heating and cooling rates. The temperature nodes are bounded by 315–335 K, and the initial node in optimization is fixed at 320.6 K. Rate restrictions are soft penalties rather than hard feasibility guarantees.
+
+The prototype uses illustrative uncertainty distributions and a simplified objective. Parameter provenance, model assumptions and verification requirements are documented in [docs/validation.md](docs/validation.md).
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    UI[Web interface] --> API[FastAPI / REST]
+    UI[Browser interface] --> API[FastAPI / REST API]
     API --> CORE[Computational core]
     API --> DB[(SQLite)]
     CORE --> MODELS[Kinetic models]
     CORE --> SAMPLE[Scenario generation]
     CORE --> OPT[PSO / GA / hybrid]
-    CORE --> OUTPUT[Trajectories and performance metrics]
+    CORE --> OUTPUT[Trajectories and metrics]
+    API --> CSV[CSV export]
+    classDef primary fill:#e1f1f2,stroke:#287b83,color:#15394a
+    classDef secondary fill:#edf2f7,stroke:#64748b,color:#15394a
+    class UI,API,CORE primary
+    class MODELS,SAMPLE,OPT,OUTPUT,DB,CSV secondary
 ```
+
+The computational core is separated from the HTTP interface and local result storage. This structure provides a basis for future extension of the mathematical models and optimization algorithms.
 
 ## Illustrative numerical experiment
 
-The archived control experiment uses eight search scenarios, eight independent evaluation scenarios and 90 objective evaluations per optimizer. The reported values are from a single run per method.
+**Biodiesel production — fixed reaction time of 100 min.** The recorded experiment uses eight search scenarios and eight separate evaluation scenarios, Latin hypercube sampling, relative variation 0.1 and seed 42. Each optimizer uses a population of 10 and eight update iterations (90 objective evaluations including initialization).
 
 | Method | Mean normalized ester yield, % | Standard deviation, percentage points |
 |---|---:|---:|
-| Constant temperature, 323 K | 82.514 | 0.368 |
-| PSO | 85.481 | 0.048 |
-| GA | 85.219 | 0.106 |
-| Hybrid | 84.993 | 0.100 |
+| Constant temperature (323 K) | 82.514 | 0.368 |
+| Particle swarm optimization | 85.481 | 0.048 |
+| Genetic algorithm | 85.219 | 0.106 |
+| Alternating PSO/GA scheme | 84.993 | 0.100 |
 
-These results demonstrate software functionality. The distributions and objective are illustrative and differ from the full research formulation. The comparison does not establish statistical superiority or industrial performance. See [recorded outputs](examples/benchmark.json) and [verification notes](docs/validation.md).
+The results illustrate the operation of the numerical algorithms and the effect of temperature-profile selection for this particular scenario ensemble. They are from one run per method, not a statistical comparison of optimizer performance or evidence of industrial efficiency.
 
-## Quick start (Windows PowerShell)
+The banner uses selected mean concentration trajectories from the recorded PSO example. The underlying data and full recorded outputs are available in [benchmark.json](examples/benchmark.json), [pso.json](examples/pso.json) and the [examples directory](examples/).
+
+## Installation and quick start
+
+Python 3.12 is the reference version for automated testing. Download or clone the repository, then open a terminal in its root directory.
+
+### Windows — PowerShell
 
 ```powershell
 py -3.12 -m venv .venv
@@ -58,37 +130,72 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open http://127.0.0.1:8000/ in your browser. OpenAPI documentation: http://127.0.0.1:8000/docs.
+### Windows — Git Bash
 
-For Linux/macOS use `python3 -m venv .venv` and `.venv/bin/python` instead of the Windows executable path. A Docker Compose configuration is supplied; container execution requires separate verification.
+```bash
+py -3.12 -m venv .venv
+./.venv/Scripts/python.exe -m pip install -r requirements.txt
+./.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
 
-## Reproducibility and tests
+### Linux / macOS
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+| Local endpoint | Purpose |
+|---|---|
+| http://127.0.0.1:8000/ | Web interface |
+| http://127.0.0.1:8000/docs | Interactive API documentation |
+| http://127.0.0.1:8000/health | Service status |
+
+A Docker Compose configuration is supplied for local deployment. Container execution requires separate verification.
+
+## Reproducibility and verification
+
+Run automated tests from the repository root in an environment with the development dependencies installed:
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.venv\Scripts\python.exe -m pytest -q
+.venv\Scripts\python.exe -m pytest -v
 ```
 
-The `examples/` directory contains numerical results and a script for running examples. Automated tests cover selected mass balances, numerical consistency, reproducibility, optimization bounds and API behavior. These checks do not replace independent experimental validation.
+In Git Bash use `./.venv/Scripts/python.exe`; on Linux/macOS use `.venv/bin/python`.
+
+The tests cover selected material balances, numerical consistency, scenario reproducibility, optimization bounds and API behavior. The [GitHub Actions workflow](https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml) provides current automated test results. These software and numerical checks do not replace independent experimental model validation.
+
+To rerun the supplied examples, start the local server and execute `python examples/run_examples.py` using the project's Python environment. The archived results record the original computational environment.
 
 ## Repository structure
 
 ```text
-app/           Kinetic models, optimization, API, web interface
-examples/      Numerical experiments and recorded results
-docs/          Mathematical description and verification
-tests/         Automated tests
-.github/       Continuous integration workflow
+app/                       Kinetic models, numerical algorithms and API
+  core.py                  Computational core
+  main.py                  REST API and experiment storage
+  index.html               Browser interface
+examples/                  Reproducible examples and recorded results
+docs/                      Mathematical description and verification notes
+  images/                  Software screenshots and project graphics
+tests/                     Automated numerical and API tests
+.github/workflows/         Continuous integration configuration
+CITATION.cff               Software citation metadata
+Dockerfile                 Container build configuration
+compose.yaml               Local deployment configuration
 ```
 
-## Research status
+## Research status and development directions
 
-Version 0.1.0 is a preliminary research implementation, not a production process controller. The oligomerization model requires verification against the source kinetic scheme and experimental data. Further work includes model validation, optimizer comparison, integration of additional stochastic methods and scalable deployment.
+Version 0.1.0 is a preliminary research implementation for computational experiments. The oligomerization model currently supports isothermal deterministic simulation and requires verification of the kinetic scheme and parameter normalization against its source, followed by experimental validation. Further development focuses on model verification, comparative optimizer studies, additional stochastic methods and scalable computation and deployment.
 
-## Funding
+The prototype is not a validated industrial process controller.
 
-The research was supported by the Russian Science Foundation, grant No. 25-21-00741, https://rscf.ru/en/project/25-21-00741/.
+## Citation, funding and rights
 
-## Citation and license
+**Funding.** The research was supported by the Russian Science Foundation, grant No. 25-21-00741 ([project record](https://rscf.ru/en/project/25-21-00741/)). Research organization: MIREA – Russian Technological University.
 
-See the repository citation metadata and approved license when available.
+**Citation.** Please use the software metadata in [CITATION.cff](CITATION.cff) or the *Cite this repository* feature of GitHub. Cite a specific tagged version once it has been published.
+
+**License.** A software license must be established by the authorized rights holder. Public access to the repository alone does not grant an open-source license.
