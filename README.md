@@ -215,9 +215,21 @@ displayed numerical results in all three environments.
 
 | Numerical indicator | Python | Docker | Kubernetes |
 |---|---:|---:|---:|
-| Mean ester yield, % | 85.4805 | 85.4805 | 85.4805 |
+| Mean normalized ester yield, % | 85.4805 | 85.4805 | 85.4805 |
 | Standard deviation, pp | 0.0483 | 0.0483 | 0.0483 |
+| Baseline yield, % | 82.5138 | 82.5138 | 82.5138 |
 | Objective value | 0.8547 | 0.8547 | 0.8547 |
+| Number of objective evaluations | 90 | 90 | 90 |
+
+### Running with Docker Compose
+
+```bash
+docker compose up --build -d
+```
+
+The web interface is available at http://127.0.0.1:8000/.
+The deployment configuration provides local access to the
+application and stores computational results in the data/ directory.
 
 ### Technical documentation
 
@@ -252,21 +264,64 @@ app/                       Kinetic models, numerical algorithms and API
   core.py                  Computational core
   main.py                  REST API and experiment storage
   index.html               Browser interface
-examples/                  Reproducible examples and recorded results
 docs/                      Mathematical description and verification notes
   images/                  Software screenshots and project graphics
+examples/                  Reproducible examples and recorded results
+gpu-benchmark/             CPU and GPU performance studies
+deployment/                Docker and Kubernetes deployment verification
+  k8s/                     Kubernetes configuration
+  results/                 Experimental verification protocols
 tests/                     Automated numerical and API tests
 .github/workflows/         Continuous integration configuration
 CITATION.cff               Software citation metadata
+LICENSE                    MIT License
+README.md                  English documentation
+README.ru.md               Russian documentation
+RELEASE_NOTES.md           Software release notes
+requirements.txt           Runtime dependencies
+requirements-dev.txt       Development and testing dependencies
 Dockerfile                 Container build configuration
 compose.yaml               Local deployment configuration
+```
 ```
 
 ## Research status and development directions
 
-Version 0.1.0 is a preliminary research implementation for computational experiments. The oligomerization model currently supports isothermal deterministic simulation and requires verification of the kinetic scheme and parameter normalization against its source, followed by experimental validation. Further development focuses on model verification, comparative optimizer studies, additional stochastic methods and scalable computation and deployment.
+Version 0.1.0 represents an initial research prototype
+for computational experiments in stochastic modeling
+and optimization of chemical-technological processes.
 
-The prototype is not a validated industrial process controller.
+The oligomerization model currently supports isothermal
+deterministic simulation and requires further verification
+of the kinetic scheme, dimensional consistency and parameter
+normalization, followed by experimental validation.
+
+The original computational core of version 0.1.0 is CPU-based.
+Subsequent research extensions include GPU-accelerated ensemble
+integration and comparative performance studies using one
+and two NVIDIA Tesla T4 GPUs.
+
+Experimental verification of Docker Compose deployment and
+local Kubernetes orchestration has been completed, including
+numerical reproducibility and automatic pod recreation.
+
+These extensions are documented in the current repository
+and are separate from the archived initial v0.1.0 release.
+
+### Further research directions
+
+- Refinement and experimental validation of kinetic models;
+- Advanced stochastic modeling methods;
+- Development of hybrid optimization algorithms;
+- Comparative studies of optimization performance;
+- Integration of reinforcement learning methods;
+- Multi-GPU parallel computing and workload distribution;
+- Cloud deployment and scalable computing infrastructure;
+- Persistent storage and load testing.
+
+The prototype is intended for scientific research.
+Its application to industrial process control requires
+additional experimental validation.
 
 ## Citation, funding and rights
 
