@@ -1,0 +1,40 @@
+# Declarative counterpart of the tested imperative deployment.
+# Applying this file has not yet been tested.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: chemstoch
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chemstoch
+  namespace: chemstoch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chemstoch
+  template:
+    metadata:
+      labels:
+        app: chemstoch
+    spec:
+      containers:
+        - name: chemstoch-chemstoch
+          image: chemstoch-chemstoch:latest
+          imagePullPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chemstoch
+  namespace: chemstoch
+spec:
+  type: ClusterIP
+  selector:
+    app: chemstoch
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP
