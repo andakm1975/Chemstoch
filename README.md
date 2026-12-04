@@ -10,13 +10,15 @@
   <img src="https://img.shields.io/badge/status-research%20prototype-64748b" alt="Research prototype">
   <img src="https://img.shields.io/badge/API-FastAPI-28617c" alt="FastAPI">
   <a href="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml"><img src="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml/badge.svg?branch=main" alt="Automated tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-28617c" alt="MIT License"></a>
 </p>
 
 <p align="center">
   <a href="README.ru.md">Русская документация</a> ·
   <a href="docs/validation.md">Mathematical models (RU)</a> ·
   <a href="examples/benchmark.json">Numerical results</a> ·
-  <a href="CITATION.cff">Citation</a>
+  <a href="CITATION.cff">Citation</a> ·
+  <a href="LICENSE">License</a>
 </p>
 
 ## Research overview
@@ -198,4 +200,6 @@ The prototype is not a validated industrial process controller.
 
 **Citation.** Please use the software metadata in [CITATION.cff](CITATION.cff) or the *Cite this repository* feature of GitHub. Cite a specific tagged version once it has been published.
 
-**License.** A software license must be established by the authorized rights holder. Public access to the repository alone does not grant an open-source license.
+**License.** ChemStoch is distributed under the [MIT License](LICENSE).
+
+Copyright © 2026 Andrey Anatolievich Akimov.
