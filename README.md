@@ -121,6 +121,40 @@ The results illustrate the operation of the numerical algorithms and the effect 
 
 The banner uses selected mean concentration trajectories from the recorded PSO example. The underlying data and full recorded outputs are available in [benchmark.json](examples/benchmark.json), [pso.json](examples/pso.json) and the [examples directory](examples/).
 
+## High-performance computing: CPU and GPU benchmark
+
+A dedicated computational experiment investigates the efficiency
+of parallel ensemble integration using PyTorch and NVIDIA CUDA.
+
+The benchmark compares a single-threaded CPU implementation
+with one and two NVIDIA Tesla T4 GPUs using double-precision
+arithmetic (FP64).
+
+Two independent benchmark sessions were performed for ensembles
+of 512, 10,000 and 50,000 scenarios.
+
+| Computing configuration | Speedup for 50,000 scenarios |
+|---|---:|
+| CPU (single thread) | 1.00× |
+| Single Tesla T4 | 16.40–17.60× |
+| Dual Tesla T4 | 11.55–12.17× |
+
+The maximum absolute discrepancy between CPU and GPU
+normalized yields in the initial benchmark was 6.66e-16.
+
+<p align="center">
+  <img src="gpu-benchmark/speedup.png" alt="CPU and GPU computational performance" width="85%">
+</p>
+
+### Reproducibility
+
+- [Benchmark documentation](gpu-benchmark/README.md)
+- [Source code and experimental results](gpu-benchmark/)
+- [Kaggle computational notebook](https://www.kaggle.com/code/andakm1975/chemstoch-gpu-ensemble-benchmark)
+
+The GPU benchmark is a research extension developed after
+the initial v0.1.0 release.
+
 ## Installation and quick start
 
 Python 3.12 is the reference version for automated testing. Download or clone the repository, then open a terminal in its root directory.
