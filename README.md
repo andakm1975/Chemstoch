@@ -2,7 +2,8 @@
 
 **Stochastic Modeling and Optimization of Chemical-Technological Processes**
 
-![Python](https://img.shields.io/badge/Python-3.12-28617c) ![Version](https://img.shields.io/badge/version-0.1.0-28617c) ![Status](https://img.shields.io/badge/status-research%20prototype-64748b) ![API](https://img.shields.io/badge/API-FastAPI-28617c)
+![Python](https://img.shields.io/badge/Python-3.12-28617c) ![Version](https://img.shields.io/badge/version-0.1.0-28617c) ![Status](https://img.shields.io/badge/status-research%20prototype-64748b) ![API](https://img.shields.io/badge/API-FastAPI-28617c) 
+[![Tests](https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml/badge.svg)](https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml)
 
 [Русская документация](README.ru.md) · [Mathematical model and verification (RU)](docs/validation.md) · [Numerical experiments](examples/benchmark.json)
 
