@@ -189,7 +189,46 @@ python3.12 -m venv .venv
 | http://127.0.0.1:8000/docs | Interactive API documentation |
 | http://127.0.0.1:8000/health | Service status |
 
-A Docker Compose configuration is supplied for local deployment. Container execution requires separate verification.
+## Container deployment and Kubernetes orchestration
+
+The ChemStoch research platform has been successfully deployed
+and verified in three execution environments:
+
+- Native Python environment;
+- Docker Compose;
+- Single-node Kubernetes cluster (v1.36.1).
+
+### Deployment verification
+
+| Verification procedure | Result |
+|---|---|
+| Docker image build | Passed |
+| Docker Compose deployment | Passed |
+| Kubernetes deployment | Passed |
+| REST API availability | Passed |
+| Numerical reproducibility | Confirmed |
+| Automatic pod recreation | Confirmed |
+| Service availability after recovery | Confirmed |
+
+The reference PSO optimization experiment produced identical
+displayed numerical results in all three environments.
+
+| Numerical indicator | Python | Docker | Kubernetes |
+|---|---:|---:|---:|
+| Mean ester yield, % | 85.4805 | 85.4805 | 85.4805 |
+| Standard deviation, pp | 0.0483 | 0.0483 | 0.0483 |
+| Objective value | 0.8547 | 0.8547 | 0.8547 |
+
+### Technical documentation
+
+- [Deployment documentation](deployment/README.md)
+- [Russian documentation](deployment/README.ru.md)
+- [Kubernetes configuration](deployment/k8s/demo.yaml)
+- [Experimental verification protocol](deployment/results/deployment-verification.txt)
+
+The local Kubernetes deployment provides a foundation for
+subsequent cloud deployment, persistent storage and scalability
+studies.
 
 ## Reproducibility and verification
 
