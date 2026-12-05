@@ -1,0 +1,27 @@
+=== docker-errors.txt: selected traceback lines ===
+  File "/app/app/main.py", line 59, in run
+    cur=c.execute('INSERT INTO runs(created,request,result) VALUES(?,?,?)',(datetime.now(timezone.utc).isoformat(),req.model_dump_json(),json.dumps(result,ensure_ascii=False,allow_nan=False))); c.commit(); rid=cur.lastrowid
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+
+  File "/app/app/main.py", line 59, in run
+    cur=c.execute('INSERT INTO runs(created,request,result) VALUES(?,?,?)',(datetime.now(timezone.utc).isoformat(),req.model_dump_json(),json.dumps(result,ensure_ascii=False,allow_nan=False))); c.commit(); rid=cur.lastrowid
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+
+  File "/app/app/main.py", line 59, in run
+    cur=c.execute('INSERT INTO runs(created,request,result) VALUES(?,?,?)',(datetime.now(timezone.utc).isoformat(),req.model_dump_json(),json.dumps(result,ensure_ascii=False,allow_nan=False))); c.commit(); rid=cur.lastrowid
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+
+=== kubernetes-errors.txt: selected traceback lines ===
+  File "/app/app/main.py", line 59, in run
+    cur=c.execute('INSERT INTO runs(created,request,result) VALUES(?,?,?)',(datetime.now(timezone.utc).isoformat(),req.model_dump_json(),json.dumps(result,ensure_ascii=False,allow_nan=False))); c.commit(); rid=cur.lastrowid
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+
+  File "/app/app/main.py", line 59, in run
+    cur=c.execute('INSERT INTO runs(created,request,result) VALUES(?,?,?)',(datetime.now(timezone.utc).isoformat(),req.model_dump_json(),json.dumps(result,ensure_ascii=False,allow_nan=False))); c.commit(); rid=cur.lastrowid
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+

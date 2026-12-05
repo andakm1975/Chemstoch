@@ -1,0 +1,119 @@
+{
+  "timestamp_utc": "2026-12-05T06:45:43.298054+00:00",
+  "client_platform": "Windows-10-10.0.19045-SP0",
+  "service": {
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "protocol": "closed-loop thread pool, local HTTP, 8 scenarios per simulation; no browser rendering; single service configuration",
+  "results": [
+    {
+      "kind": "health",
+      "max_concurrent_clients": 1,
+      "requests": 20,
+      "success": 20,
+      "errors": 0,
+      "elapsed_s": 0.12677830015309155,
+      "successful_requests_per_s": 157.7557040585726,
+      "median_ms": 5.351800005882978,
+      "p95_ms": 6.755599984899163,
+      "error_examples": []
+    },
+    {
+      "kind": "health",
+      "max_concurrent_clients": 10,
+      "requests": 20,
+      "success": 20,
+      "errors": 0,
+      "elapsed_s": 0.05288189998827875,
+      "successful_requests_per_s": 378.2012371800747,
+      "median_ms": 22.39880000706762,
+      "p95_ms": 28.3460000064224,
+      "error_examples": []
+    },
+    {
+      "kind": "health",
+      "max_concurrent_clients": 50,
+      "requests": 100,
+      "success": 100,
+      "errors": 0,
+      "elapsed_s": 0.2416252999100834,
+      "successful_requests_per_s": 413.8639456928278,
+      "median_ms": 99.75525015033782,
+      "p95_ms": 149.56079982221127,
+      "error_examples": []
+    },
+    {
+      "kind": "health",
+      "max_concurrent_clients": 100,
+      "requests": 200,
+      "success": 200,
+      "errors": 0,
+      "elapsed_s": 0.5184142000507563,
+      "successful_requests_per_s": 385.7919014957897,
+      "median_ms": 213.57390005141497,
+      "p95_ms": 284.37180002219975,
+      "error_examples": []
+    },
+    {
+      "kind": "simulation",
+      "max_concurrent_clients": 1,
+      "requests": 12,
+      "success": 12,
+      "errors": 0,
+      "elapsed_s": 2.854372200090438,
+      "successful_requests_per_s": 4.204076819280888,
+      "median_ms": 238.5796500602737,
+      "p95_ms": 282.5221000239253,
+      "error_examples": []
+    },
+    {
+      "kind": "simulation",
+      "max_concurrent_clients": 5,
+      "requests": 12,
+      "success": 12,
+      "errors": 0,
+      "elapsed_s": 2.5734264000784606,
+      "successful_requests_per_s": 4.6630437923673025,
+      "median_ms": 1069.1937000956386,
+      "p95_ms": 1269.56250006333,
+      "error_examples": []
+    },
+    {
+      "kind": "simulation",
+      "max_concurrent_clients": 10,
+      "requests": 20,
+      "success": 20,
+      "errors": 0,
+      "elapsed_s": 4.690363000147045,
+      "successful_requests_per_s": 4.264062290993894,
+      "median_ms": 2000.5363998934627,
+      "p95_ms": 3237.536400090903,
+      "error_examples": []
+    },
+    {
+      "kind": "simulation",
+      "max_concurrent_clients": 20,
+      "requests": 40,
+      "success": 40,
+      "errors": 0,
+      "elapsed_s": 9.766029899939895,
+      "successful_requests_per_s": 4.095830179697297,
+      "median_ms": 4374.293500091881,
+      "p95_ms": 8259.578499943018,
+      "error_examples": []
+    },
+    {
+      "kind": "simulation",
+      "max_concurrent_clients": 100,
+      "requests": 100,
+      "success": 100,
+      "errors": 0,
+      "elapsed_s": 25.216972399968654,
+      "successful_requests_per_s": 3.965583116557018,
+      "median_ms": 21291.816400014795,
+      "p95_ms": 25099.178900010884,
+      "error_examples": []
+    }
+  ]
+}
