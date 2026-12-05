@@ -74,11 +74,13 @@
 
 Процесс переэтерификации триглицеридов метанолом описывается трехстадийной обратимой кинетической схемой:
 
-```text
-TG + MeOH ⇌ DG + E
-DG + MeOH ⇌ MG + E
-MG + MeOH ⇌ G  + E
-```
+$$
+\begin{aligned}
+\mathrm{TG}+\mathrm{MeOH}&\rightleftharpoons\mathrm{DG}+\mathrm{E}\\
+\mathrm{DG}+\mathrm{MeOH}&\rightleftharpoons\mathrm{MG}+\mathrm{E}\\
+\mathrm{MG}+\mathrm{MeOH}&\rightleftharpoons\mathrm{G}+\mathrm{E}
+\end{aligned}
+$$
 
 Здесь TG, DG и MG — три-, ди- и моноглицериды соответственно, G — глицерин, E — метиловые эфиры жирных кислот, MeOH — метанол.
 
