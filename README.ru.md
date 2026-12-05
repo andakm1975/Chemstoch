@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/API-FastAPI-28617c" alt="FastAPI">
   <a href="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml"><img src="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml/badge.svg?branch=main" alt="Automated tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-28617c" alt="MIT License"></a>
-  <a href="https://doi.org/10.5281/zenodo.24840455"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24840455.svg" alt="DOI (all versions)"></a>
+  <a href="https://doi.org/10.5281/zenodo.24857427"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24857427.svg" alt="DOI (v0.2.0)"></a>
 </p>
 
 <p align="center">
@@ -565,26 +565,29 @@ ORCID: [0000-0003-3387-2959](https://orcid.org/0000-0003-3387-2959).
 
 ## Цитирование
 
-При использовании программной платформы ChemStoch в научных исследованиях рекомендуется ссылаться на соответствующую версию программного продукта. DOI версии 0.2.0 будет добавлен после регистрации выпуска в Zenodo. Приведенные ниже библиографические описания относятся к первоначальному выпуску 0.1.0.
+При использовании программной платформы ChemStoch в научных исследованиях рекомендуется ссылаться на соответствующую версию программного продукта. Ниже приведено библиографическое описание выпуска 0.2.0.
 
 ### Библиографическое описание на русском языке
 
-Акимов А. А. ChemStoch: программная платформа стохастического моделирования и оптимизации химико-технологических процессов. Версия 0.1.0. Zenodo, 2026. DOI: 10.5281/zenodo.24840456.
+Акимов А. А. ChemStoch: программная платформа стохастического моделирования и оптимизации химико-технологических процессов. Версия 0.2.0. Zenodo, 2026. DOI: [10.5281/zenodo.24857427](https://doi.org/10.5281/zenodo.24857427).
 
 ### Библиографическое описание на английском языке
 
-Akimov, A. A. (2026). *ChemStoch: Stochastic Modeling and Optimization of Chemical-Technological Processes* (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24840456
+Akimov, A. A. (2026). *ChemStoch: Stochastic Modeling and Optimization of Chemical-Technological Processes* (Version v0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24857427
 
 ### Постоянные идентификаторы и информационные ресурсы
 
 | Информационный ресурс | Ссылка |
 |---|---|
 | Репозиторий исходного кода | [GitHub](https://github.com/andakm1975/Chemstoch) |
+| Выпуск версии 0.2.0 | [Release v0.2.0](https://github.com/andakm1975/Chemstoch/releases/tag/v0.2.0) |
 | Выпуск версии 0.1.0 | [Release v0.1.0](https://github.com/andakm1975/Chemstoch/releases/tag/v0.1.0) |
-| Научный архив программного продукта | [Zenodo](https://zenodo.org/records/24840456) |
+| Научный архив версии 0.2.0 | [Zenodo](https://zenodo.org/records/24857427) |
+| DOI версии 0.2.0 | [10.5281/zenodo.24857427](https://doi.org/10.5281/zenodo.24857427) |
 | DOI версии 0.1.0 | [10.5281/zenodo.24840456](https://doi.org/10.5281/zenodo.24840456) |
 | DOI всех версий платформы | [10.5281/zenodo.24840455](https://doi.org/10.5281/zenodo.24840455) |
 | Библиографические метаданные | [CITATION.cff](CITATION.cff) |
+| Дата публикации версии 0.2.0 | 5 декабря 2026 г. |
 | Дата публикации первой версии | 4 декабря 2026 г. |
 
 ## Финансирование

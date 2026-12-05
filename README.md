@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/API-FastAPI-28617c" alt="FastAPI">
   <a href="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml"><img src="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml/badge.svg?branch=main" alt="Automated tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-28617c" alt="MIT License"></a>
-  <a href="https://doi.org/10.5281/zenodo.24840455"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24840455.svg" alt="DOI (all versions)"></a>
+  <a href="https://doi.org/10.5281/zenodo.24857427"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24857427.svg" alt="DOI (v0.2.0)"></a>
 </p>
 
 <p align="center">
@@ -396,13 +396,14 @@ additional experimental validation.
 
 ### Citation
 
-Cite the version actually used. The v0.2.0 version-specific DOI will be added after Zenodo registration; the existing DOI below identifies v0.1.0 only.
+Cite the version actually used. The recommended citation for release v0.2.0 is:
 
-Akimov, A. A. (2026). *ChemStoch: Stochastic Modeling and Optimization of Chemical-Technological Processes* (Version 0.1.0) [Computer software]. Zenodo.
+Akimov, A. A. (2026). *ChemStoch: Stochastic Modeling and Optimization of Chemical-Technological Processes* (Version v0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24857427
 
+- Current release v0.2.0: [GitHub](https://github.com/andakm1975/Chemstoch/releases/tag/v0.2.0) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24857427)
 - Initial release v0.1.0 DOI: [10.5281/zenodo.24840456](https://doi.org/10.5281/zenodo.24840456)
-- Current source repository: [GitHub](https://github.com/andakm1975/Chemstoch)
 - All versions DOI: [10.5281/zenodo.24840455](https://doi.org/10.5281/zenodo.24840455)
+- Current source repository: [GitHub](https://github.com/andakm1975/Chemstoch)
 - Citation metadata: [CITATION.cff](CITATION.cff)
 
 ### Author

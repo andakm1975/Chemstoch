@@ -3,6 +3,8 @@ message: "If you use this software, please cite it."
 title: "ChemStoch: Stochastic Modeling and Optimization of Chemical-Technological Processes"
 type: software
 version: "0.2.0"
+date-released: "2026-12-05"
+doi: "10.5281/zenodo.24857427"
 authors:
   - family-names: "Akimov"
     given-names: "Andrey Anatolievich"
