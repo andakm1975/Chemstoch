@@ -1,6 +1,8 @@
 from pathlib import Path
 import sqlite3,json,os,csv,io
-from contextlib import closing
+from contextlib import closing, contextmanager
+from threading import Lock
+import logging
 from datetime import datetime,timezone
 import numpy as np
 from fastapi import FastAPI,HTTPException
@@ -11,9 +13,34 @@ from .core import scenarios,biodiesel,optimize,oligomer,NAMES,score
 
 app=FastAPI(title='ChemStoch',version='0.1.0')
 
+# SQLite supports a single writer at a time. Keep only short database
+# operations under this process-local lock; numerical calculations stay outside it.
+_db_lock = Lock()
+_initialized_databases = set()
+_logger = logging.getLogger(__name__)
+
+
+@contextmanager
 def db():
-    path=Path(os.environ.get('CHEMSTOCH_DB','data/runs.sqlite')); path.parent.mkdir(parents=True,exist_ok=True)
-    c=sqlite3.connect(path); c.execute('CREATE TABLE IF NOT EXISTS runs (id INTEGER PRIMARY KEY, created TEXT, request TEXT, result TEXT)'); return c
+    path = Path(os.environ.get('CHEMSTOCH_DB', 'data/runs.sqlite')).resolve()
+    with _db_lock:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        needs_init = path not in _initialized_databases or not path.exists()
+        if needs_init:
+            _initialized_databases.discard(path)
+        # timeout is in seconds; SQLite waits for external locks before failing.
+        with closing(sqlite3.connect(path, timeout=30.0)) as c:
+            if needs_init:
+                mode = c.execute('PRAGMA journal_mode=WAL').fetchone()[0]
+                if mode.lower() != 'wal':
+                    _logger.warning('SQLite WAL unavailable; journal mode: %s', mode)
+                with c:
+                    c.execute('CREATE TABLE IF NOT EXISTS runs '
+                              '(id INTEGER PRIMARY KEY, created TEXT, request TEXT, result TEXT)')
+                _initialized_databases.add(path)
+            # Commit on success, roll back on error, then close the connection.
+            with c:
+                yield c
 
 class Request(BaseModel):
     model_config=ConfigDict(allow_inf_nan=False)
@@ -55,19 +82,23 @@ def run(req:Request):
             baseout=biodiesel(base,ev,req.duration)[0]
             avg=y[:,0].mean(1); keep=np.unique(np.r_[np.arange(0,len(t),max(1,len(t)//100)),len(t)-1])
             result={'time':t[keep].tolist(),'series':{name:avg[keep,i].tolist() for i,name in enumerate(NAMES)},'temperature':temp[0,keep].tolist(),'nodes':profile.tolist(),'history':hist,'evaluations':neval,'metrics':{'Средний выход, %':float(out.mean()*100),'СКО выхода, п.п.':float(out.std()*100),'Базовый выход, %':float(baseout.mean()*100),'Критерий на контрольной выборке':float(score(profile[None,:],ev,req.duration,req.weight)[0])},'warning':'Расчетный пример: независимые равномерные вариации C₀ и множителя скорости, не исходные распределения статьи. Время — мин.'}
-        with closing(db()) as c:
-            cur=c.execute('INSERT INTO runs(created,request,result) VALUES(?,?,?)',(datetime.now(timezone.utc).isoformat(),req.model_dump_json(),json.dumps(result,ensure_ascii=False,allow_nan=False))); c.commit(); rid=cur.lastrowid
+        # Serialize the result before acquiring the database lock.
+        record = (datetime.now(timezone.utc).isoformat(), req.model_dump_json(),
+                  json.dumps(result, ensure_ascii=False, allow_nan=False))
+        with db() as c:
+            cur = c.execute('INSERT INTO runs(created,request,result) VALUES(?,?,?)', record)
+            rid = cur.lastrowid
         return {'id':rid,**result}
     except ValueError as e: raise HTTPException(422,str(e)) from e
 
 @app.get('/api/runs')
 def runs():
-    with closing(db()) as c: rows=c.execute('SELECT id,created,request FROM runs ORDER BY id DESC LIMIT 100').fetchall()
+    with db() as c: rows=c.execute('SELECT id,created,request FROM runs ORDER BY id DESC LIMIT 100').fetchall()
     return [{'id':r[0],'created':r[1],'request':json.loads(r[2])} for r in rows]
 
 @app.get('/api/runs/{rid}')
 def get_run(rid:int):
-    with closing(db()) as c: r=c.execute('SELECT request,result FROM runs WHERE id=?',(rid,)).fetchone()
+    with db() as c: r=c.execute('SELECT request,result FROM runs WHERE id=?',(rid,)).fetchone()
     if not r: raise HTTPException(404,'Расчет не найден')
     return {'id':rid,'request':json.loads(r[0]),**json.loads(r[1])}
 
