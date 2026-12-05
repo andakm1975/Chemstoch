@@ -155,6 +155,25 @@ normalized yields in the initial benchmark was 6.66e-16.
 The GPU benchmark is a research extension developed after
 the initial v0.1.0 release.
 
+## Pilot online course
+
+A pilot online course entitled "Digital Twins of
+Chemical-Technological Processes" has been developed
+within the research project.
+
+The course comprises six academic hours and three modules:
+
+1. Kinetic modeling and numerical experiments.
+2. Stochastic modeling and scenario-based uncertainty.
+3. Temperature optimization under uncertainty.
+
+The educational materials include theoretical explanations,
+Jupyter notebooks, practical exercises and self-assessment
+questions.
+
+- [Open the online course (in Russian)](https://andakm1975.github.io/Chemstoch/course/)
+- [Course materials and computational notebooks](course/)
+
 ## Installation and quick start
 
 Python 3.12 is the reference version for automated testing. Download or clone the repository, then open a terminal in its root directory.
@@ -301,29 +320,37 @@ To rerun the supplied examples, start the local server and execute `python examp
 ## Repository structure
 
 ```text
-app/                       Kinetic models, numerical algorithms and API
-  core.py                  Computational core
-  main.py                  REST API and experiment storage
-  index.html               Browser interface
-docs/                      Mathematical description and verification notes
-  images/                  Software screenshots and project graphics
-examples/                  Reproducible examples and recorded results
-gpu-benchmark/             CPU and GPU performance studies
-deployment/                Docker and Kubernetes deployment verification
-  k8s/                     Kubernetes configuration
-  results/                 Experimental verification protocols
-  load-testing/            Load testing and comparative results
-tests/                     Automated numerical and API tests
-.github/workflows/         Continuous integration configuration
-CITATION.cff               Software citation metadata
-LICENSE                    MIT License
-README.md                  English documentation
-README.ru.md               Russian documentation
-RELEASE_NOTES.md           Software release notes
-requirements.txt           Runtime dependencies
-requirements-dev.txt       Development and testing dependencies
-Dockerfile                 Container build configuration
-compose.yaml               Local deployment configuration
+Chemstoch/
+├── app/
+│   ├── core.py            # Mathematical models and computational algorithms
+│   ├── main.py            # API and result storage subsystem
+│   └── index.html         # Web interface
+├── docs/
+│   ├── images/            # Graphics and software screenshots
+│   └── validation.md      # Mathematical models and verification
+├── examples/              # Reference computational experiments
+├── gpu-benchmark/         # CPU and GPU performance studies
+├── deployment/
+│   ├── k8s/               # Kubernetes configuration
+│   ├── results/           # Experimental verification protocols
+│   ├── README.md          # English deployment documentation
+│   └── README.ru.md       # Russian deployment documentation
+├── load-testing/          # Load testing and comparative analysis
+├── course/                # Pilot online course and computational notebooks
+├── tests/                 # Automated tests
+├── .github/
+│   └── workflows/         # GitHub Actions configuration
+├── .dockerignore          # Container build exclusions
+├── .gitignore             # Version control exclusions
+├── CITATION.cff           # Software citation metadata
+├── LICENSE                # MIT License
+├── README.md              # English documentation
+├── README.ru.md           # Russian documentation
+├── RELEASE_NOTES.md       # Software release notes
+├── requirements.txt       # Runtime dependencies
+├── requirements-dev.txt   # Development and testing dependencies
+├── Dockerfile             # Container build configuration
+└── compose.yaml           # Local container deployment
 ```
 
 ## Research status and development directions
