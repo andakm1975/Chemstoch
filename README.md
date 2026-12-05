@@ -242,6 +242,47 @@ The local Kubernetes deployment provides a foundation for
 subsequent cloud deployment, persistent storage and scalability
 studies.
 
+## Load testing and concurrent database access
+
+Comparative load testing was performed in Docker Compose
+and a local single-node Kubernetes cluster with up to
+100 concurrent client threads.
+
+Four experimental series included 2,096 HTTP requests,
+of which 736 were computational requests. Each computational
+request involved eight stochastic simulation scenarios.
+
+The initial experiments revealed SQLite locking errors
+under high concurrent load. The storage subsystem was
+subsequently improved using thread synchronization,
+WAL journaling and transaction management.
+
+### Results at 100 concurrent client threads
+
+| Metric | Docker before | Docker after | Kubernetes before | Kubernetes after |
+|---|---:|---:|---:|---:|
+| Successful requests | 97 | 100 | 98 | 100 |
+| HTTP 500 errors | 3 | 0 | 2 | 0 |
+| Error rate, % | 3 | 0 | 2 | 0 |
+| Median response time, s | 17.94 | 24.76 | 17.84 | 21.29 |
+| 95th percentile, s | 23.52 | 28.50 | 25.29 | 25.10 |
+| Successful requests per second | 4.10 | 3.49 | 3.84 | 3.97 |
+
+After the storage subsystem modification, all 1,048 HTTP
+requests were completed successfully in the repeated tests.
+
+The results demonstrate improved reliability under the
+tested conditions and reveal a trade-off between reliability
+and response time at high concurrent load.
+
+Further experiments are required to assess long-term
+stability and horizontal scalability.
+
+### Experimental materials
+
+- [Load testing documentation](load-testing/)
+- [Source code, raw results and comparative figures](load-testing/)
+
 ## Reproducibility and verification
 
 Run automated tests from the repository root in an environment with the development dependencies installed:
@@ -271,6 +312,7 @@ gpu-benchmark/             CPU and GPU performance studies
 deployment/                Docker and Kubernetes deployment verification
   k8s/                     Kubernetes configuration
   results/                 Experimental verification protocols
+  load-testing/            Load testing and comparative results
 tests/                     Automated numerical and API tests
 .github/workflows/         Continuous integration configuration
 CITATION.cff               Software citation metadata
@@ -282,7 +324,6 @@ requirements.txt           Runtime dependencies
 requirements-dev.txt       Development and testing dependencies
 Dockerfile                 Container build configuration
 compose.yaml               Local deployment configuration
-```
 ```
 
 ## Research status and development directions
@@ -317,7 +358,7 @@ and are separate from the archived initial v0.1.0 release.
 - Integration of reinforcement learning methods;
 - Multi-GPU parallel computing and workload distribution;
 - Cloud deployment and scalable computing infrastructure;
-- Persistent storage and load testing.
+- Persistent storage, extended load testing and multi-instance database architecture.
 
 The prototype is intended for scientific research.
 Its application to industrial process control requires
