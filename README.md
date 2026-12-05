@@ -58,11 +58,13 @@ The platform is being developed at MIREA – Russian Technological University wi
 
 For the biodiesel model, the reversible reaction scheme is
 
-```text
-TG + MeOH ⇌ DG + E
-DG + MeOH ⇌ MG + E
-MG + MeOH ⇌ G  + E
-```
+$$
+\begin{aligned}
+\mathrm{TG}+\mathrm{MeOH}&\rightleftharpoons\mathrm{DG}+\mathrm{E}\\
+\mathrm{DG}+\mathrm{MeOH}&\rightleftharpoons\mathrm{MG}+\mathrm{E}\\
+\mathrm{MG}+\mathrm{MeOH}&\rightleftharpoons\mathrm{G}+\mathrm{E}
+\end{aligned}
+$$
 
 Here TG, DG and MG denote tri-, di- and monoglycerides; G denotes glycerol, E denotes methyl esters and MeOH denotes methanol. Reaction rates follow mass-action kinetics with temperature-dependent Arrhenius constants:
 
