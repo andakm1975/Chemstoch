@@ -2,16 +2,14 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it."
 title: "ChemStoch: Stochastic Modeling and Optimization of Chemical-Technological Processes"
 type: software
-version: "0.1.0"
-date-released: "2026-12-04"
-doi: "10.5281/zenodo.24840456"
+version: "0.2.0"
 authors:
   - family-names: "Akimov"
     given-names: "Andrey Anatolievich"
     affiliation: "MIREA – Russian Technological University"
     orcid: "https://orcid.org/0000-0003-3387-2959"
 repository-code: "https://github.com/andakm1975/Chemstoch"
-url: "https://doi.org/10.5281/zenodo.24840456"
+url: "https://github.com/andakm1975/Chemstoch"
 license: MIT
 keywords:
   - stochastic modeling

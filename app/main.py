@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal
 from .core import scenarios,biodiesel,optimize,oligomer,NAMES,score
 
-app=FastAPI(title='ChemStoch',version='0.1.0')
+app=FastAPI(title='ChemStoch',version='0.2.0')
 
 # SQLite supports a single writer at a time. Keep only short database
 # operations under this process-local lock; numerical calculations stay outside it.
@@ -60,7 +60,7 @@ class Request(BaseModel):
 def index(): return Path(__file__).with_name('index.html').read_text(encoding='utf-8')
 
 @app.get('/health')
-def health(): return {'status':'ok','version':'0.1.0'}
+def health(): return {'status':'ok','version':'0.2.0'}
 
 @app.post('/api/runs')
 def run(req:Request):

@@ -86,3 +86,5 @@ python load-testing/load_http.py --port 8002 --output load-testing/results/repea
 - [p95](figures/p95.png) ([SVG](figures/p95.svg))
 - [throughput](figures/throughput.png) ([SVG](figures/throughput.svg))
 - [errors](figures/errors.png) ([SVG](figures/errors.svg))
+
+В выпуске 0.2.0 сохранена испытанная логика хранения результатов, но изменен идентификатор версии API. Исторические контрольные суммы SHA-256 относятся к точным редакциям кода, использованным при испытаниях с обозначением версии 0.1.0, и не должны совпадать с контрольной суммой файла выпуска 0.2.0.

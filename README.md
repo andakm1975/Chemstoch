@@ -6,12 +6,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12-28617c" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/version-0.1.0-28617c" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/version-0.2.0-28617c" alt="Version 0.2.0">
   <img src="https://img.shields.io/badge/status-research%20prototype-64748b" alt="Research prototype">
   <img src="https://img.shields.io/badge/API-FastAPI-28617c" alt="FastAPI">
   <a href="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml"><img src="https://github.com/andakm1975/Chemstoch/actions/workflows/tests.yml/badge.svg?branch=main" alt="Automated tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-28617c" alt="MIT License"></a>
-  <a href="https://doi.org/10.5281/zenodo.24840456"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24840456.svg" alt="DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.24840455"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24840455.svg" alt="DOI (all versions)"></a>
 </p>
 
 <p align="center">
@@ -26,11 +26,11 @@
 
 **ChemStoch** is a research software prototype for scenario-based modeling and numerical optimization of chemical-technological processes under parametric uncertainty. It combines kinetic equations, uncertainty sampling, numerical integration and population-based optimization in a reproducible computational workflow.
 
-The platform is being developed at MIREA – Russian Technological University within [Russian Science Foundation project No. 25-21-00741](https://rscf.ru/project/25-21-00741/). The first version focuses on the computational foundations of stochastic process optimization and on integration of research algorithms into a browser-based environment.
+The platform is being developed at MIREA – Russian Technological University within [Russian Science Foundation project No. 25-21-00741](https://rscf.ru/project/25-21-00741/). The research prototype focuses on the computational foundations of stochastic process optimization and on integration of research algorithms into a browser-based environment.
 
 ## Scientific and computational scope
 
-| Research component | Implementation in v0.1.0 |
+| Research component | Implementation in v0.2.0 |
 |---|---|
 | Chemical kinetics | Three-stage reversible transesterification model for biodiesel production |
 | Additional process model | Preliminary isothermal α-methylstyrene oligomerization model |
@@ -41,12 +41,14 @@ The platform is being developed at MIREA – Russian Technological University wi
 | Optimization | Particle swarm optimization (PSO), genetic algorithm (GA) and experimental alternating PSO/GA scheme |
 | Evaluation | Separate search and evaluation ensembles; mean yield, standard deviation and objective value |
 | Research software | Web interface, REST API, SQLite storage and CSV export |
+| Performance and deployment | Separate GPU benchmark, verified local Docker and Kubernetes deployment, load testing |
+| Educational materials | Pilot online course and three Jupyter notebooks |
 
 ## Software interface
 
 <p align="center"><a href="docs/images/biodiesel-pso.png"><img src="docs/images/biodiesel-pso.png" alt="ChemStoch interface: PSO temperature optimization, concentration trajectories and convergence" width="100%"></a></p>
 
-*Figure 1. Browser-based experiment on biodiesel temperature optimization. The screenshot documents the running prototype.*
+*Figure 1. Browser-based experiment on biodiesel temperature optimization. The screenshot documents the original v0.1.0 prototype; the mathematical interface is retained in v0.2.0.*
 
 | Additional views | |
 |---|---|
@@ -155,7 +157,7 @@ normalized yields in the initial benchmark was 6.66e-16.
 - [Kaggle computational notebook](https://www.kaggle.com/code/andakm1975/chemstoch-gpu-ensemble-benchmark)
 
 The GPU benchmark is a research extension developed after
-the initial v0.1.0 release.
+the initial v0.1.0 release and included in v0.2.0.
 
 ## Pilot online course
 
@@ -271,7 +273,7 @@ and a local single-node Kubernetes cluster with up to
 
 Four experimental series included 2,096 HTTP requests,
 of which 736 were computational requests. Each computational
-request involved eight stochastic simulation scenarios.
+request involved eight stochastic simulation scenarios. Of the 2,096 requests, 2,091 succeeded.
 
 The initial experiments revealed SQLite locking errors
 under high concurrent load. The storage subsystem was
@@ -296,8 +298,7 @@ The results demonstrate improved reliability under the
 tested conditions and reveal a trade-off between reliability
 and response time at high concurrent load.
 
-Further experiments are required to assess long-term
-stability and horizontal scalability.
+One series was conducted per environment and revision; the timings are conditional on successful requests, and cache and database state were not controlled. Further experiments are required to assess long-term stability and horizontal scalability.
 
 ### Experimental materials
 
@@ -324,42 +325,41 @@ To rerun the supplied examples, start the local server and execute `python examp
 ```text
 Chemstoch/
 ├── app/
-│   ├── core.py            # Mathematical models and computational algorithms
-│   ├── main.py            # API and result storage subsystem
-│   └── index.html         # Web interface
+│   ├── __init__.py
+│   ├── core.py              # Mathematical models and computational algorithms
+│   ├── main.py              # API and result storage subsystem
+│   └── index.html           # Web interface
 ├── docs/
-│   ├── images/            # Graphics and software screenshots
-│   └── validation.md      # Mathematical models and verification
-├── examples/              # Reference computational experiments
-├── gpu-benchmark/         # CPU and GPU performance studies
+│   ├── images/              # Graphics and software screenshots
+│   └── validation.md        # Mathematical models and verification
+├── examples/                # Reference computational experiments
+├── gpu-benchmark/           # CPU and GPU performance studies
 ├── deployment/
-│   ├── k8s/               # Kubernetes configuration
-│   ├── results/           # Experimental verification protocols
-│   ├── README.md          # English deployment documentation
-│   └── README.ru.md       # Russian deployment documentation
-├── load-testing/          # Load testing and comparative analysis
-├── course/                # Pilot online course and computational notebooks
-├── tests/                 # Automated tests
+│   ├── k8s/                 # Kubernetes configuration
+│   ├── results/             # Experimental verification protocols
+│   ├── README.md            # English deployment documentation
+│   └── README.ru.md         # Russian deployment documentation
+├── load-testing/            # Load testing and comparative analysis
+├── course/                  # Pilot online course and computational notebooks
+├── tests/                   # Automated tests
 ├── .github/
-│   └── workflows/         # GitHub Actions configuration
-├── .dockerignore          # Container build exclusions
-├── .gitignore             # Version control exclusions
-├── CITATION.cff           # Software citation metadata
-├── LICENSE                # MIT License
-├── README.md              # English documentation
-├── README.ru.md           # Russian documentation
-├── RELEASE_NOTES.md       # Software release notes
-├── requirements.txt       # Runtime dependencies
-├── requirements-dev.txt   # Development and testing dependencies
-├── Dockerfile             # Container build configuration
-└── compose.yaml           # Local container deployment
+│   └── workflows/           # GitHub Actions configuration
+├── .dockerignore            # Container build exclusions
+├── .gitignore               # Version control exclusions
+├── CITATION.cff             # Software citation metadata
+├── LICENSE                  # MIT License
+├── README.md                # English documentation
+├── README.ru.md             # Russian documentation
+├── RELEASE_NOTES.md         # Software release notes
+├── requirements.txt         # Runtime dependencies
+├── requirements-dev.txt     # Development and testing dependencies
+├── Dockerfile               # Container build configuration
+└── compose.yaml             # Local container deployment
 ```
 
 ## Research status and development directions
 
-Version 0.1.0 represents an initial research prototype
-for computational experiments in stochastic modeling
-and optimization of chemical-technological processes.
+Version 0.2.0 consolidates the initial research prototype and the subsequent experimental, infrastructure and educational materials. The mathematical core is unchanged from v0.1.0.
 
 The oligomerization model currently supports isothermal
 deterministic simulation and requires further verification
@@ -375,8 +375,7 @@ Experimental verification of Docker Compose deployment and
 local Kubernetes orchestration has been completed, including
 numerical reproducibility and automatic pod recreation.
 
-These extensions are documented in the current repository
-and are separate from the archived initial v0.1.0 release.
+The release includes the SQLite concurrency correction, comparative load-testing results and the pilot online course. GPU integration is a separate benchmark, not a GPU-enabled web service. External cloud deployment and student-based course evaluation remain future work. Historical experimental records retain the original version identifiers and source hashes.
 
 ### Further research directions
 
@@ -397,13 +396,12 @@ additional experimental validation.
 
 ### Citation
 
-If you use ChemStoch in your research, please cite:
+Cite the version actually used. The v0.2.0 version-specific DOI will be added after Zenodo registration; the existing DOI below identifies v0.1.0 only.
 
 Akimov, A. A. (2026). *ChemStoch: Stochastic Modeling and Optimization of Chemical-Technological Processes* (Version 0.1.0) [Computer software]. Zenodo.
 
-https://doi.org/10.5281/zenodo.24840456
-
-- Version-specific DOI: [10.5281/zenodo.24840456](https://doi.org/10.5281/zenodo.24840456)
+- Initial release v0.1.0 DOI: [10.5281/zenodo.24840456](https://doi.org/10.5281/zenodo.24840456)
+- Current source repository: [GitHub](https://github.com/andakm1975/Chemstoch)
 - All versions DOI: [10.5281/zenodo.24840455](https://doi.org/10.5281/zenodo.24840455)
 - Citation metadata: [CITATION.cff](CITATION.cff)
 

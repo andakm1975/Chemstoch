@@ -75,3 +75,5 @@ the Kubernetes pod uses it.
 - [p95](figures/p95.png) ([SVG](figures/p95.svg))
 - [throughput](figures/throughput.png) ([SVG](figures/throughput.svg))
 - [errors](figures/errors.png) ([SVG](figures/errors.svg))
+
+The v0.2.0 release retains the tested storage logic, but updates the API version identifier. The historical SHA-256 values identify the exact v0.1.0-labelled sources used in the recorded experiments; they are not expected to match v0.2.0.
